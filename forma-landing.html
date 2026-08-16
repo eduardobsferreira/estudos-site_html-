@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MariFitness — As melhores marcas fitness, em um só lugar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#FBF5EA;
+    --bone:#221C13;
+    --steel:#8C826D;
+    --cobalt:#FF5A36;
+    --cobalt-dim:#E8492A;
+    --paper:#F4E9CE;
+    --ink-on-paper:#221C13;
+    --line: rgba(34,28,19,0.10);
+    --line-strong: rgba(34,28,19,0.22);
+    --maxw: 1180px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--bone);
+    font-family:'Inter',sans-serif;
+    font-weight:400;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px;}
+  h1,h2,h3{font-family:'Big Shoulders Display',sans-serif;text-transform:uppercase;letter-spacing:0.01em;line-height:0.92;}
+  .mono{font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:0.08em;font-size:11px;color:var(--steel);}
+  a{color:inherit;text-decoration:none;}
+  img,svg{display:block;max-width:100%;}
+  :focus-visible{outline:2px solid var(--cobalt);outline-offset:3px;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px 32px;
+    background:linear-gradient(to bottom, rgba(251,245,234,0.94), rgba(251,245,234,0));
+    transition:background .3s ease, border-color .3s ease;
+    border-bottom:1px solid transparent;
+  }
+  nav.solid{background:rgba(251,245,234,0.96);backdrop-filter:blur(6px);border-color:var(--line);}
+  .wordmark{font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:24px;letter-spacing:0.02em;}
+  .navlinks{display:flex;gap:36px;align-items:center;}
+  .navlinks a{font-family:'IBM Plex Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:0.06em;color:var(--bone);opacity:0.75;transition:opacity .2s;}
+  .navlinks a:hover{opacity:1;}
+  .navlinks .cta{
+    opacity:1;border:1px solid var(--line-strong);padding:9px 16px;border-radius:2px;
+  }
+  .navlinks .cta:hover{border-color:var(--cobalt);color:var(--cobalt);}
+  @media(max-width:720px){.navlinks a:not(.cta){display:none;}}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;align-items:center;
+    padding:120px 0 60px;
+    position:relative;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.1fr 0.9fr;gap:60px;align-items:center;width:100%;
+  }
+  .eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:22px;}
+  .eyebrow .dot{width:6px;height:6px;background:var(--cobalt);border-radius:50%;}
+  h1.headline{font-size:clamp(48px,7vw,96px);font-weight:900;color:var(--bone);}
+  h1.headline em{font-style:normal;color:transparent;-webkit-text-stroke:1.5px var(--bone);}
+  .hero p.lede{
+    max-width:440px;margin-top:24px;font-size:17px;color:var(--steel);
+  }
+  .hero-actions{display:flex;gap:16px;margin-top:36px;align-items:center;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--cobalt);color:#FFF6EA;font-family:'IBM Plex Mono',monospace;
+    font-size:12px;text-transform:uppercase;letter-spacing:0.06em;padding:16px 28px;border-radius:2px;
+    transition:background .2s;
+  }
+  .btn-primary:hover{background:var(--cobalt-dim);}
+  .btn-ghost{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:0.06em;
+    color:var(--bone);border-bottom:1px solid var(--line-strong);padding-bottom:2px;
+  }
+  .btn-ghost:hover{border-color:var(--cobalt);color:var(--cobalt);}
+
+  .hero-art{position:relative;}
+  .hero-art::before{
+    content:'';position:absolute;top:50%;left:50%;width:70%;height:70%;
+    background:radial-gradient(circle, rgba(255,90,54,0.16) 0%, rgba(255,90,54,0) 70%);
+    transform:translate(-50%,-50%);z-index:-1;
+  }
+  .spec-label{
+    position:absolute;font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--steel);
+    text-transform:uppercase;letter-spacing:0.05em;white-space:nowrap;
+  }
+  .dim-line{stroke:var(--line-strong);stroke-width:1;}
+  .garment-stroke{stroke:var(--bone);stroke-width:1.4;fill:none;stroke-linejoin:round;stroke-linecap:round;}
+  .garment-draw{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.2s ease forwards .3s;}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  @media (prefers-reduced-motion: reduce){.garment-draw{animation:none;stroke-dashoffset:0;}}
+
+  /* ---------- MARQUEE ---------- */
+  .marquee-strip{
+    border-bottom:1px solid var(--line);
+    padding:16px 0;overflow:hidden;white-space:nowrap;
+  }
+  .marquee-track{display:inline-block;animation:scroll 28s linear infinite;}
+  .marquee-track span{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:var(--steel);
+    margin-right:40px;
+  }
+  .marquee-track span b{color:var(--bone);font-weight:500;}
+  @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+  @media (prefers-reduced-motion: reduce){.marquee-track{animation:none;}}
+
+  /* ---------- SECTION HEADER ---------- */
+  section{padding:120px 0;}
+  .section-head{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:end;margin-bottom:64px;}
+  .section-head h2{font-size:clamp(34px,4.5vw,56px);font-weight:700;}
+  .section-head .desc{max-width:340px;color:var(--steel);font-size:15px;justify-self:end;text-align:right;}
+  @media(max-width:720px){.section-head{grid-template-columns:1fr;}.section-head .desc{justify-self:start;text-align:left;}}
+
+  /* ---------- FEATURES ---------- */
+  .features{border-bottom:1px solid var(--line);}
+  .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  .feature-card{background:var(--ink);padding:40px 32px;}
+  .feature-card svg{margin-bottom:28px;}
+  .feature-card h3{font-size:22px;font-weight:700;margin-bottom:10px;color:var(--bone);}
+  .feature-card p{color:var(--steel);font-size:14px;max-width:280px;}
+  @media(max-width:900px){.feature-grid{grid-template-columns:1fr;}}
+
+  /* ---------- PRODUCTS ---------- */
+  .products-section{background:var(--paper);color:var(--ink-on-paper);border-bottom:1px solid var(--line);}
+  .products-section .mono{color:#6B675C;}
+  .products-section .section-head .desc{color:#5C594E;}
+  .product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;}
+  .product-card{display:flex;flex-direction:column;}
+  .product-visual{
+    aspect-ratio:3/4;background:#ECE0C2;border:1px solid rgba(34,28,19,0.12);
+    display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;margin-bottom:18px;
+  }
+  .product-visual svg{stroke:#16150F;}
+  .product-tag{
+    position:absolute;top:12px;left:12px;font-family:'IBM Plex Mono',monospace;font-size:9px;
+    text-transform:uppercase;letter-spacing:0.06em;background:var(--ink-on-paper);color:var(--paper);padding:4px 8px;
+  }
+  .product-name{font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:20px;text-transform:uppercase;}
+  .product-meta{display:flex;justify-content:space-between;align-items:center;margin-top:4px;}
+  .product-meta .mono{font-size:12px;}
+  .product-price{font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:500;}
+  .price-original{font-family:'IBM Plex Mono',monospace;font-size:11px;color:#8C826D;text-decoration:line-through;margin-right:6px;}
+  @media(max-width:900px){.product-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:520px){.product-grid{grid-template-columns:1fr;}}
+
+  /* ---------- FABRIC / STATS ---------- */
+  .stats{border-bottom:1px solid var(--line);}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  .stat-card{background:var(--ink);padding:36px 28px;}
+  .stat-num{font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:56px;color:var(--cobalt);line-height:1;}
+  .stat-label{margin-top:10px;color:var(--steel);font-size:13px;max-width:180px;}
+  @media(max-width:900px){.stats-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:520px){.stats-grid{grid-template-columns:1fr;}}
+
+  /* ---------- CTA ---------- */
+  .cta-section{text-align:center;padding:140px 0;}
+  .cta-section h2{font-size:clamp(38px,7vw,84px);font-weight:900;max-width:820px;margin:0 auto;}
+  .cta-section p{color:var(--steel);margin:24px auto 40px;max-width:420px;}
+  .signup-form{display:flex;gap:0;max-width:420px;margin:0 auto;border:1px solid var(--line-strong);}
+  .signup-form input{
+    flex:1;background:transparent;border:none;color:var(--bone);padding:16px 18px;
+    font-family:'Inter',sans-serif;font-size:14px;
+  }
+  .signup-form input::placeholder{color:var(--steel);}
+  .signup-form input:focus{outline:none;}
+  .signup-form button{
+    background:var(--cobalt);color:#FFF6EA;border:none;padding:0 24px;
+    font-family:'IBM Plex Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:0.06em;cursor:pointer;
+    transition:background .2s;
+  }
+  .signup-form button:hover{background:var(--cobalt-dim);}
+  .form-note{margin-top:14px;font-size:11px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--line);padding:48px 0;}
+  .footer-grid{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;}
+  .footer-links{display:flex;gap:28px;flex-wrap:wrap;}
+  .footer-links a{font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--steel);}
+  .footer-links a:hover{color:var(--bone);}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wordmark">MariFitness</div>
+  <div class="navlinks">
+    <a href="#colecao">Marcas</a>
+    <a href="#tecnologia">Como funciona</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#newsletter" class="cta">Entrar na lista</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><span class="dot"></span><span class="mono">Multimarcas — Moda fitness</span></div>
+      <h1 class="headline">Todas as<br>marcas. Um só<br><em>lugar</em>.</h1>
+      <p class="lede">Reunimos as melhores marcas de moda fitness em um só lugar — autenticidade garantida, preço justo e entrega rápida. Sem enrolação, sem falsificação.</p>
+      <div class="hero-actions">
+        <a href="#colecao" class="btn-primary">Ver marcas</a>
+        <a href="#tecnologia" class="btn-ghost">Como funciona →</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 420 520" width="100%">
+        <!-- dimension lines -->
+        <line class="dim-line" x1="40" y1="60" x2="40" y2="460"></line>
+        <line class="dim-line" x1="34" y1="60" x2="46" y2="60"></line>
+        <line class="dim-line" x1="34" y1="460" x2="46" y2="460"></line>
+        <line class="dim-line" x1="380" y1="110" x2="380" y2="330"></line>
+        <line class="dim-line" x1="374" y1="110" x2="386" y2="110"></line>
+        <line class="dim-line" x1="374" y1="330" x2="386" y2="330"></line>
+        <!-- technical jacket silhouette -->
+        <path class="garment-stroke garment-draw" d="M150 70 L170 60 L210 55 L250 60 L270 70 L300 100 L320 160 L305 175 L280 155 L280 440 L150 440 L150 155 L125 175 L100 160 L120 100 Z"></path>
+        <path class="garment-stroke garment-draw" d="M210 55 C210 80 220 95 210 110 C200 95 210 80 210 55 Z" style="animation-delay:.6s"></path>
+        <line class="dim-line" x1="150" y1="440" x2="280" y2="440" style="animation:none"></line>
+      </svg>
+      <span class="spec-label" style="top:8%; left:2%;">COD. 04821</span>
+      <span class="spec-label" style="top:26%; right:2%;">VERIFICADO ✓</span>
+      <span class="spec-label" style="bottom:6%; left:24%;">ETIQUETA ORIGINAL CONFERIDA</span>
+    </div>
+  </div>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span><b>AUTENTICIDADE GARANTIDA</b> · verificação em cada peça</span>
+    <span><b>FRETE GRÁTIS</b> · acima de R$299</span>
+    <span><b>TROCA GRÁTIS</b> · em até 30 dias</span>
+    <span><b>NOVAS MARCAS</b> · toda semana</span>
+    <span><b>AUTENTICIDADE GARANTIDA</b> · verificação em cada peça</span>
+    <span><b>FRETE GRÁTIS</b> · acima de R$299</span>
+    <span><b>TROCA GRÁTIS</b> · em até 30 dias</span>
+    <span><b>NOVAS MARCAS</b> · toda semana</span>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="features" id="tecnologia">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Como a<br>MariFitness<br>funciona.</h2>
+      <p class="desc">Sem armazém escondido, sem letra miúda. Assim garantimos que toda peça compensa o seu dinheiro.</p>
+    </div>
+  </div>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+        <path class="garment-stroke" d="M6 8 L38 8 L24 26 L24 38 L20 38 L20 26 Z"></path>
+      </svg>
+      <h3>Curadoria própria</h3>
+      <p>Compramos direto das melhores marcas e trazemos até você em um só lugar — sem intermediário, sem estoque parado.</p>
+    </div>
+    <div class="feature-card">
+      <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+        <path class="garment-stroke" d="M22 4 L36 10 L36 22 C36 32 30 38 22 41 C14 38 8 32 8 22 L8 10 Z"></path>
+        <path class="garment-stroke" d="M14 22 L20 28 L31 15"></path>
+      </svg>
+      <h3>Autenticidade garantida</h3>
+      <p>Toda peça é comprada direto da marca ou de canais oficiais. Original ou o dinheiro volta.</p>
+    </div>
+    <div class="feature-card">
+      <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+        <path class="garment-stroke" d="M6 6 L24 6 L38 20 L20 38 L6 20 Z"></path>
+        <circle class="garment-stroke" cx="15" cy="15" r="3"></circle>
+      </svg>
+      <h3>Preço justo</h3>
+      <p>Comparamos com o preço de loja física pra garantir que você está pagando o certo — sempre.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="colecao">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Selecionados<br>esta semana.</h2>
+      <p class="desc mono" style="text-transform:none;letter-spacing:normal;font-size:14px;">Direto das melhores marcas, com verificação MariFitness.</p>
+    </div>
+    <div class="product-grid">
+
+      <div class="product-card">
+        <div class="product-visual">
+          <span class="product-tag">Legging</span>
+          <svg width="60%" viewBox="0 0 100 140" fill="none">
+            <path class="garment-stroke" d="M35 5 L65 5 L68 60 L58 135 L50 135 L50 70 L42 135 L34 135 L32 60 Z"></path>
+          </svg>
+        </div>
+        <div class="product-name">Legging Núcleo</div>
+        <div class="product-meta"><span class="mono">NIMBUS</span><span class="product-price"><span class="price-original">R$ 339</span>R$ 259</span></div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-visual">
+          <span class="product-tag">Jaqueta</span>
+          <svg width="65%" viewBox="0 0 110 140" fill="none">
+            <path class="garment-stroke" d="M40 5 L55 2 L70 5 L88 25 L80 35 L74 28 L74 135 L36 135 L36 28 L30 35 L22 25 Z"></path>
+          </svg>
+        </div>
+        <div class="product-name">Jaqueta Corrente</div>
+        <div class="product-meta"><span class="mono">TRACKA</span><span class="product-price"><span class="price-original">R$ 589</span>R$ 449</span></div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-visual">
+          <span class="product-tag">Camiseta</span>
+          <svg width="60%" viewBox="0 0 110 120" fill="none">
+            <path class="garment-stroke" d="M35 5 L45 2 L65 2 L75 5 L95 20 L85 32 L75 24 L75 115 L35 115 L35 24 L25 32 L15 20 Z"></path>
+          </svg>
+        </div>
+        <div class="product-name">Camiseta Estrutura</div>
+        <div class="product-meta"><span class="mono">VOLT</span><span class="product-price"><span class="price-original">R$ 229</span>R$ 179</span></div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-visual">
+          <span class="product-tag">Shorts</span>
+          <svg width="55%" viewBox="0 0 100 90" fill="none">
+            <path class="garment-stroke" d="M20 5 L80 5 L82 55 L60 55 L55 85 L45 85 L44 55 L18 55 Z"></path>
+          </svg>
+        </div>
+        <div class="product-name">Shorts Órbita</div>
+        <div class="product-meta"><span class="mono">ORBIT</span><span class="product-price"><span class="price-original">R$ 199</span>R$ 149</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats" id="sobre">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Números,<br>não promessas.</h2>
+      <p class="desc">A gente prefere dado a discurso. É assim que se mede uma loja confiável.</p>
+    </div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-num">40+</div>
+      <div class="stat-label">Marcas diferentes já compradas e revendidas</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Dos itens autenticados antes do envio</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">48h</div>
+      <div class="stat-label">Prazo médio de despacho após a compra</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">30d</div>
+      <div class="stat-label">Para troca ou devolução grátis, sem burocracia</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="newsletter">
+  <div class="wrap">
+    <h2>Não perca a<br>próxima marca.</h2>
+    <p>Entre na lista e seja avisado quando marcas novas chegarem e quando os preços caírem.</p>
+    <form class="signup-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Recebido ✓';">
+      <input type="email" placeholder="seu@email.com" required>
+      <button type="submit">Entrar</button>
+    </form>
+    <div class="form-note mono">Sem spam. Cancele quando quiser.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div class="wordmark" style="font-size:18px;">MariFitness</div>
+    <div class="footer-links">
+      <a href="#colecao">Marcas</a>
+      <a href="#tecnologia">Como funciona</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#newsletter">Newsletter</a>
+    </div>
+    <div class="mono">© 2026 MariFitness — TODOS OS DIREITOS RESERVADOS</div>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('solid', window.scrollY > 40);
+  });
+</script>
+
+</body>
+</html>
